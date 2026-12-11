@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ConnectHub is a professional network for students, freshers, employees, recruiters, and companies.">
+  <meta name="theme-color" content="#0b2545">
+  <title>ConnectHub — Professional Network</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="boot" class="boot">Loading ConnectHub…</div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <div id="dialog" class="dialog hidden">
+    <div class="dialog-backdrop" data-dialog="cancel"></div>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <header class="dialog-header">
+        <h3 id="dialog-title"></h3>
+        <button type="button" class="icon-btn" id="dialog-close" data-dialog="cancel" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div id="dialog-body"></div>
+      <footer id="dialog-footer" class="dialog-footer"></footer>
+    </div>
+  </div>
+
+  <div class="auth-page" id="login-view">
+    <div class="auth-layout">
+      <section class="auth-hero">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><circle cx="11" cy="16" r="3.1" fill="currentColor"/><circle cx="21.5" cy="10.5" r="3.1" fill="currentColor"/><circle cx="21.5" cy="21.5" r="3.1" fill="currentColor"/><path d="M13.6 14.8 18.6 12.1M13.6 17.2 18.6 19.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>ConnectHub</span>
+        </div>
+        <h1>A calmer professional network for the work you are building.</h1>
+        <p>Students, freshers, employees, recruiters, and companies share updates, follow people, and keep the conversation on the work.</p>
+        <ul class="hero-points">
+          <li>Write a profile that says what you do, not just who you are.</li>
+          <li>Follow classmates, colleagues, and hiring teams.</li>
+          <li>Publish posts, comments, and recommendations your network can actually use.</li>
+        </ul>
+        <div class="audience-row" aria-hidden="true">
+          <span>Students</span><span>Freshers</span><span>Employees</span><span>Recruiters</span><span>Companies</span>
+        </div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <h2>Sign in</h2>
+          <p class="lede">Use your username or email.</p>
+          <p class="form-error hidden" id="login-error" role="alert"></p>
+          <form id="login-form">
+            <div class="field">
+              <label for="login-username">Username or email</label>
+              <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="alex or alex@company.com">
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="password-field">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+                <button type="button" class="text-btn" data-toggle-password="login-password">Show</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <span class="btn-label">Sign in</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="auth-switch">New to ConnectHub? <a href="#register" id="show-register">Create an account</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="auth-page hidden" id="register-view">
+    <div class="auth-layout">
+      <section class="auth-hero">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><circle cx="11" cy="16" r="3.1" fill="currentColor"/><circle cx="21.5" cy="10.5" r="3.1" fill="currentColor"/><circle cx="21.5" cy="21.5" r="3.1" fill="currentColor"/><path d="M13.6 14.8 18.6 12.1M13.6 17.2 18.6 19.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>ConnectHub</span>
+        </div>
+        <h1>Join with the role you actually have today.</h1>
+        <p>Your role shapes your profile, from a student looking for an internship to a company sharing news with the network.</p>
+        <ul class="hero-points">
+          <li>Choose student, fresher, employee, recruiter, or company.</li>
+          <li>Add a headline now, or complete the rest from your profile.</li>
+          <li>Follow people after you sign in. Nothing here is public until you post.</li>
+        </ul>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <h2>Create your account</h2>
+          <p class="lede">It takes a minute. You can edit every detail later.</p>
+          <p class="form-error hidden" id="register-error" role="alert"></p>
+          <form id="register-form">
+            <fieldset class="role-picker">
+              <legend>I am joining as</legend>
+              <label><input type="radio" name="role" value="student" checked><span>Student</span></label>
+              <label><input type="radio" name="role" value="fresher"><span>Fresher</span></label>
+              <label><input type="radio" name="role" value="employee"><span>Employee</span></label>
+              <label><input type="radio" name="role" value="recruiter"><span>Recruiter</span></label>
+              <label><input type="radio" name="role" value="company"><span>Company</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="register-username">Username</label>
+              <input id="register-username" name="username" type="text" autocomplete="username" required minlength="2" maxlength="40" placeholder="How your name should appear">
+            </div>
+            <div class="field">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@college.edu">
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <div class="password-field">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="72" placeholder="At least 6 characters">
+                <button type="button" class="text-btn" data-toggle-password="register-password">Show</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="register-headline">Headline <span class="optional">Optional</span></label>
+              <input id="register-headline" name="headline" type="text" maxlength="140" placeholder="Final-year CSE student open to internships">
+            </div>
+            <div class="field">
+              <label for="register-organization">Organization <span class="optional">Optional</span></label>
+              <input id="register-organization" name="organization" type="text" maxlength="80" placeholder="College or university">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <span class="btn-label">Create account</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#login" id="show-login">Sign in</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" id="logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="11" cy="16" r="3.1" fill="currentColor"/><circle cx="21.5" cy="10.5" r="3.1" fill="currentColor"/><circle cx="21.5" cy="21.5" r="3.1" fill="currentColor"/><path d="M13.6 14.8 18.6 12.1M13.6 17.2 18.6 19.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name">ConnectHub</span>
+        </button>
+        <div class="search">
+          <label class="sr-only" for="search-input">Search people</label>
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search-input" type="search" placeholder="Search people, roles, companies" autocomplete="off">
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+        <nav class="top-links" aria-label="Primary">
+          <button type="button" class="nav-link" id="nav-home" data-nav="home">Home</button>
+          <button type="button" class="nav-link" id="nav-discover" data-nav="discover">Discover</button>
+        </nav>
+        <button type="button" class="nav-avatar" id="nav-profile" aria-label="Your profile">
+          <span id="nav-avatar"></span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="nav-logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="logout-label">Sign out</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="app-view" id="feed-view">
+        <div class="dashboard">
+          <aside class="col-left">
+            <section class="card profile-card">
+              <div class="side-cover"></div>
+              <div class="side-body">
+                <div id="side-avatar"></div>
+                <h2 id="side-name">Member</h2>
+                <p class="role-badge" id="side-role">Member</p>
+                <p class="side-headline" id="side-headline"></p>
+                <p class="side-meta" id="side-meta"></p>
+                <div class="side-stats">
+                  <button type="button" class="stat" id="stat-posts"><strong id="stat-posts-value">0</strong><span>Posts</span></button>
+                  <button type="button" class="stat js-own-connections" data-kind="followers"><strong id="stat-followers-value">0</strong><span>Followers</span></button>
+                  <button type="button" class="stat js-own-connections" data-kind="following"><strong id="stat-following-value">0</strong><span>Following</span></button>
+                </div>
+              </div>
+            </section>
+            <nav class="card shortcut-card" aria-label="Shortcuts">
+              <button type="button" class="shortcut" id="go-home">Home feed</button>
+              <button type="button" class="shortcut" id="go-discover">Discover people</button>
+              <button type="button" class="shortcut" id="go-profile">Your profile</button>
+              <button type="button" class="shortcut" id="go-edit">Edit profile</button>
+            </nav>
+            <section class="card tip-card" id="side-tip">
+              <h3>Finish your introduction</h3>
+              <p>A headline and short summary help recruiters and classmates understand your work.</p>
+              <button type="button" class="btn btn-secondary btn-block" id="tip-edit">Complete profile</button>
+            </section>
+          </aside>
+
+          <section class="col-center">
+            <form class="card composer" id="create-post-form">
+              <div class="composer-row">
+                <div id="composer-avatar"></div>
+                <label class="sr-only" for="post-content">Create a post</label>
+                <textarea id="post-content" maxlength="1250" required placeholder="Share a project, a question, or an update from your work"></textarea>
+              </div>
+              <div class="composer-footer">
+                <span class="composer-hint">Visible to signed-in members</span>
+                <span class="char-count" id="char-count">0 / 1250</span>
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-label">Post</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+            </form>
+
+            <div class="feed-tabs" role="tablist" aria-label="Feed">
+              <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All posts</button>
+              <button type="button" class="tab-btn" data-tab="following" role="tab" aria-selected="false">My network</button>
+            </div>
+            <p class="feed-note hidden" id="feed-note">Posts from you and from people you follow.</p>
+            <div id="posts-container"></div>
+          </section>
+
+          <aside class="col-right">
+            <section class="card">
+              <header class="card-head">
+                <h3>People you may know</h3>
+                <button type="button" class="text-btn" id="see-discover">See all</button>
+              </header>
+              <div id="suggestions-list" class="stack-list"></div>
+            </section>
+            <section class="card">
+              <header class="card-head">
+                <h3 id="trending-label">Trending discussions</h3>
+              </header>
+              <div id="trending-list" class="stack-list"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <div class="app-view hidden" id="discover-view">
+        <div class="page-wrap">
+          <header class="page-intro">
+            <h2>Discover people</h2>
+            <p>Find students, freshers, employees, recruiters, and companies. Follow the ones you want in your network.</p>
+          </header>
+          <div class="discover-tools">
+            <div class="search search-block">
+              <label class="sr-only" for="discover-search">Search the directory</label>
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="discover-search" type="search" placeholder="Search by name, skill, college, or company" autocomplete="off">
+            </div>
+            <div class="role-filters" role="tablist" aria-label="Filter by role">
+              <button type="button" class="chip active" data-role="all">All</button>
+              <button type="button" class="chip" data-role="student">Students</button>
+              <button type="button" class="chip" data-role="fresher">Freshers</button>
+              <button type="button" class="chip" data-role="employee">Employees</button>
+              <button type="button" class="chip" data-role="recruiter">Recruiters</button>
+              <button type="button" class="chip" data-role="company">Companies</button>
+            </div>
+          </div>
+          <div id="discover-list" class="people-grid"></div>
+        </div>
+      </div>
+
+      <div class="app-view hidden" id="profile-view">
+        <div class="page-wrap narrow">
+          <button type="button" class="back-btn" id="profile-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Home
+          </button>
+          <div id="profile-container"></div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile">
+      <button type="button" id="bottom-home" data-nav="home">Home</button>
+      <button type="button" id="bottom-discover" data-nav="discover">Discover</button>
+      <button type="button" id="bottom-profile" data-nav="profile">Profile</button>
+    </nav>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

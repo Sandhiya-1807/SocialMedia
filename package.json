@@ -1,0 +1,15 @@
+{
+  "name": "mini-social-media",
+  "version": "1.0.0",
+  "description": "ConnectHub professional networking app with profiles, posts, comments, likes, follows, and people search",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}
